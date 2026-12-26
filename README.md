@@ -55,6 +55,23 @@ risk assessment and evidence-based recommendations.
 - AWS
 - Git and GitHub
 
+
+## Automated Testing
+
+BoardroomAI uses Python's unittest framework.
+
+Current test suite:
+- Business question models: 5 tests
+- Executive agent architecture: 6 tests
+- Business input validation: 8 tests
+
+Total: 19 automated tests.
+
+Run the test suite:
+
+    python -m unittest discover -s tests -v
+
+
 ## Project Structure
 
     BoardroomAI/
@@ -84,7 +101,7 @@ risk assessment and evidence-based recommendations.
 - [x] Executive agent specifications
 - [x] System requirements
 - [x] Decision workflow design
-- [ ] Python core development
+- [x] Python core development
 - [ ] LLM integration
 - [ ] Multi-agent orchestration
 - [ ] Database integration
