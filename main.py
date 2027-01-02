@@ -4,60 +4,105 @@ from agents.cfo_agent import CFOAgent
 from agents.cto_agent import CTOAgent
 from agents.cmo_agent import CMOAgent
 from agents.coo_agent import COOAgent
+
 from core.models import BusinessQuestion
+from core.llm_service import LLMService, LLMServiceError
 from core.validators import validate_business_question
 from core.exceptions import BusinessValidationError
 
 
 def main():
-    print("Welcome to BoardroomAI")
+
+    print("=" * 60)
+    print("BOARDROOMAI")
     print("Every decision deserves a boardroom.")
+    print("=" * 60)
 
     question = BusinessQuestion(
-        question="Should we invest in AI automation?",
-        company_name="ABC Technologies",
-        industry="Information Technology",
-        context="Reduce operational costs",
-        budget=10000000
+        question=(
+            "Should our company invest in an AI-powered "
+            "healthcare appointment management platform?"
+        ),
+        company_name="HealthTech Innovations",
+        industry="Healthcare Technology",
+        context=(
+            "The company aims to reduce patient waiting "
+            "times, improve hospital resource utilization "
+            "and automate appointment scheduling."
+        ),
+        budget=10000000,
+        currency="INR"
     )
+
     try:
+
         validate_business_question(question)
-        print("\nBusiness question validated successfully.")
 
-    except BusinessValidationError as error:
-        print(f"\nValidation Error: {error}")
-        return
+        print("\nBusiness Question:")
+        print(question.question)
 
-    
-    agents = [
-        CFOAgent(),
-        CTOAgent(),
-        CMOAgent(),
-        COOAgent()
-    ]
+        print("\nCompany:", question.company_name)
+        print("Industry:", question.industry)
+        print(f"Budget: {question.currency} {question.budget:,.2f}")
 
-    ceo = CEOAgent()
-    analyses = []
+        llm = LLMService()
 
-    print("\nBusiness Question:", question.question)
-    print("\nExecutive Boardroom Session")
-    print("-" * 50)
+        agents = [
+            CFOAgent(llm),
+            CTOAgent(llm),
+            CMOAgent(llm),
+            COOAgent(llm)
+        ]
 
-    for agent in agents:
-        result = agent.analyze(question)
-        analyses.append(result)
+        ceo = CEOAgent(llm)
 
-        print(f"\nAgent: {result['agent']}")
-        print(f"Perspective: {result['perspective']}")
-        print(f"Analysis: {result['analysis']}")
-        print(f"Status: {result['status']}")
+        analyses = []
 
-    final_report = ceo.synthesize(analyses)
+        for agent in agents:
 
-    print("\nCEO Recommendation")
-    print("-" * 50)
-    print(final_report["recommendation"])
-    print("Departments consulted:", len(analyses))
+            print("\n" + "=" * 60)
+            print(f"{agent.role.name} ANALYSIS")
+            print("=" * 60)
+
+            result = agent.analyze(question)
+
+            analyses.append(result)
+
+            print(result["analysis"])
+            print("\nStatus:", result["status"])
+
+        print("\n" + "=" * 60)
+        print("CEO STRATEGIC RECOMMENDATION")
+        print("=" * 60)
+
+        final_report = ceo.synthesize(
+            question,
+            analyses
+        )
+
+        print(final_report["recommendation"])
+
+        print("\n" + "=" * 60)
+        print("BOARDROOM SESSION SUMMARY")
+        print("=" * 60)
+
+        print("Question ID:", final_report["question_id"])
+        print(
+            "Departments consulted:",
+            final_report["departments_consulted"]
+        )
+        print("Status:", final_report["status"])
+
+        print("\nBoardroom session completed successfully.")
+
+    except (
+        LLMServiceError,
+        BusinessValidationError,
+        ValueError
+    ) as error:
+
+        print(f"\nError: {error}")
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

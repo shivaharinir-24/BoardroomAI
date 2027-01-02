@@ -72,6 +72,59 @@ Run the test suite:
     python -m unittest discover -s tests -v
 
 
+## Phase 2 — LLM Intelligence Integration
+
+Status: Completed
+
+### Implemented Features
+
+- Centralized OpenAI LLM service
+- Secure environment-based API configuration
+- Executive-specific system prompts
+- Centralized prompt registry
+- AI-powered CFO, CTO, CMO and COO agents
+- CEO strategic recommendation synthesis
+- Cross-functional business assessments
+- Departmental response validation
+- Dependency injection
+- LLM exception handling
+- Mock-based automated testing
+
+### Automated Testing
+
+The project includes 33 automated unit tests
+covering:
+
+- Business question models
+- Business input validation
+- Executive agent functionality
+- CEO recommendation synthesis
+- LLM service error handling
+- Executive prompt configuration
+
+Run the test suite:
+
+    python -m unittest discover -s tests -v
+
+Automated tests use mock LLM responses and
+do not require live OpenAI API requests.
+
+### Current Limitations
+
+- Sequential executive agent execution
+- Text-based executive assessments
+- No external business knowledge retrieval
+- No persistent decision history
+- No inter-agent debate
+- Human review is required before acting on
+  AI-generated business recommendations
+
+### Next Phase
+
+Phase 3 — Structured Intelligence and
+Decision Report Validation.
+
+
 ## Project Structure
 
     BoardroomAI/
